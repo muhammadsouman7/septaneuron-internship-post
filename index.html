@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Septaneuron Internship Promo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --c: #07c0cd;
+            --k: #05080a;
+            --w: #f2f6f7;
+            --d: #05080a;
+            --bd: rgba(255, 255, 255, .14)
+        }
+        
+        html,
+        body {
+            margin: 0;
+            height: 100%;
+            background: #05080a;
+            overflow: hidden
+        }
+        
+        #wrap {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+        
+        #st {
+            width: 1080px;
+            height: 1920px;
+            position: relative;
+            overflow: hidden;
+            flex: none;
+            font-family: 'Archivo Black', 'Arial Black', Arial, sans-serif;
+            color: var(--w)
+        }
+        
+        .sc {
+            position: absolute;
+            inset: 0;
+            display: none;
+            background: linear-gradient(160deg, #011834, #044462 70%, #05080a 130%);
+            overflow: hidden
+        }
+        
+        .sc.on {
+            display: block
+        }
+        
+        .sc.cy {
+            background: var(--c);
+            color: var(--k)
+        }
+        
+        .in {
+            position: absolute;
+            inset: 0;
+            animation: push var(--dur) linear both
+        }
+        
+        @keyframes push {
+            to {
+                transform: scale(1.06)
+            }
+        }
+        
+        .sc:not(.cy)::after {
+            content: "";
+            position: absolute;
+            inset: -120px;
+            background: radial-gradient(var(--c) 2px, transparent 3px) 0 0/140px 140px;
+            opacity: .14;
+            animation: dr 8s linear infinite
+        }
+        
+        @keyframes dr {
+            to {
+                transform: translateY(-140px)
+            }
+        }
+        
+        .a {
+            opacity: 0
+        }
+        
+        .on .a {
+            animation: in .6s cubic-bezier(.2, .9, .2, 1.1) both;
+            animation-delay: var(--d, 0s)
+        }
+        
+        @keyframes in {
+            from {
+                opacity: 0;
+                transform: translateY(70px) scale(.85)
+            }
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+        
+        .bgw {
+            position: absolute;
+            left: -40px;
+            top: 0;
+            font-size: 230px;
+            line-height: 1.05;
+            color: rgba(5, 8, 10, .09);
+            white-space: nowrap;
+            letter-spacing: -4px
+        }
+        
+        .abs {
+            position: absolute
+        }
+        
+        .c {
+            color: var(--c)
+        }
+        
+        .g {
+            background: rgba(255, 255, 255, .06);
+            border: 2px solid var(--bd);
+            border-radius: 36px;
+            backdrop-filter: blur(10px)
+        }
+        
+        .cap {
+            position: absolute;
+            left: 60px;
+            right: 60px;
+            top: 1500px;
+            text-align: center;
+            font-size: 76px;
+            line-height: 1.1
+        }
+        
+        .mono {
+            font-family: 'JetBrains Mono', Consolas, monospace
+        }
+        
+        .dots i {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 12px;
+            background: rgba(255, 255, 255, .3)
+        }
+        
+        .dots i:first-child {
+            background: var(--c)
+        }
+        
+        #lg {
+            position: absolute;
+            z-index: 9;
+            left: 60px;
+            top: 110px;
+            width: 250px;
+            transition: all .5s cubic-bezier(.2, .9, .2, 1);
+            box-sizing: border-box
+        }
+        
+        #lg img {
+            width: 100%;
+            display: block
+        }
+        
+        #lg.pill {
+            background: #05080a;
+            padding: 16px 24px;
+            border-radius: 44px;
+            width: 300px
+        }
+        
+        #lg.big {
+            left: 110px;
+            top: 200px;
+            width: 860px
+        }
+        
+        .card {
+            animation: gl 1s both
+        }
+        
+        @keyframes gl {
+            0% {
+                box-shadow: 0 0 0 var(--c);
+                border-color: var(--c)
+            }
+            30% {
+                box-shadow: 0 0 70px var(--c);
+                border-color: var(--c)
+            }
+            100% {
+                box-shadow: none
+            }
+        }
+        
+        .six {
+            display: inline-block;
+            animation: six .8s 1.1s both cubic-bezier(.2, .9, .2, 1.4)
+        }
+        
+        @keyframes six {
+            to {
+                color: var(--c);
+                transform: scale(1.7);
+                text-shadow: 0 0 50px var(--c);
+                margin: 0 30px
+            }
+        }
+        
+        .ty {
+            white-space: pre;
+            overflow: hidden;
+            width: 0;
+            animation: ty .9s steps(var(--n)) forwards;
+            animation-delay: var(--d)
+        }
+        
+        @keyframes ty {
+            to {
+                width: calc(var(--n)*1ch)
+            }
+        }
+        
+        .dash {
+            stroke-dasharray: 600;
+            stroke-dashoffset: 600;
+            animation: dd 2s .5s forwards
+        }
+        
+        @keyframes dd {
+            to {
+                stroke-dashoffset: 0
+            }
+        }
+        
+        .flow {
+            stroke-dasharray: 14 12;
+            animation: fl .6s linear infinite
+        }
+        
+        @keyframes fl {
+            to {
+                stroke-dashoffset: -26
+            }
+        }
+        
+        .stamp {
+            position: absolute;
+            left: 210px;
+            top: 1180px;
+            font-size: 150px;
+            color: var(--c);
+            border: 14px solid var(--c);
+            padding: 10px 50px;
+            border-radius: 24px;
+            transform: rotate(-10deg);
+            opacity: 0;
+            text-shadow: 0 0 40px var(--c)
+        }
+        
+        .on .stamp {
+            animation: st .4s 3.6s cubic-bezier(.2, .9, .2, 1.4) both
+        }
+        
+        @keyframes st {
+            from {
+                opacity: 0;
+                transform: rotate(-10deg) scale(3)
+            }
+            to {
+                opacity: 1;
+                transform: rotate(-10deg) scale(1)
+            }
+        }
+        
+        .btn {
+            background: var(--c);
+            color: var(--k);
+            font-size: 72px;
+            padding: 36px 110px;
+            border-radius: 30px;
+            box-shadow: 0 0 60px rgba(7, 192, 205, .5)
+        }
+        
+        .cur {
+            position: absolute;
+            left: 640px;
+            top: 1540px;
+            width: 0;
+            height: 0;
+            border-left: 34px solid #f2f6f7;
+            border-top: 14px solid transparent;
+            border-bottom: 50px solid transparent;
+            transform: rotate(-20deg);
+            opacity: 0
+        }
+        
+        .on .cur {
+            animation: cu 1.4s 1.2s forwards
+        }
+        
+        @keyframes cu {
+            0% {
+                opacity: 1;
+                transform: translate(300px, 260px) rotate(-20deg)
+            }
+            60% {
+                opacity: 1;
+                transform: translate(0, 0) rotate(-20deg)
+            }
+            75% {
+                transform: translate(0, 0) scale(.8) rotate(-20deg)
+            }
+            100% {
+                opacity: 1;
+                transform: translate(0, 0) rotate(-20deg)
+            }
+        }
+        
+        .arr {
+            animation: bn 1s infinite
+        }
+        
+        @keyframes bn {
+            50% {
+                transform: translateY(18px)
+            }
+        }
+        
+        .ph {
+            animation: ph 2.6s linear infinite
+        }
+        
+        @keyframes ph {
+            from {
+                transform: translateX(0)
+            }
+            to {
+                transform: translateX(560px)
+            }
+        }
+        
+        #ctl {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 8px;
+            text-align: center;
+            font: 14px Arial, sans-serif;
+            color: #f2f6f7;
+            opacity: .8
+        }
+        
+        #ctl button {
+            background: #07c0cd;
+            border: 0;
+            border-radius: 8px;
+            padding: 6px 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-right: 10px
+        }
+    </style>
+</head>
+
+<body>
+    <div id="wrap">
+        <div id="st">
+            <div id="lg" class="pill"><img src="data:image/png;base64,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"
+                    alt="Septaneuron"></div>
+        </div>
+    </div>
+    <!-- <div id="ctl"><button id="rb">Restart</button><span id="tm">0.0s / 40s</span> &nbsp;· 1080×1920 · 30fps preview — screen-record to export</div> -->
+    <script>
+        const st = document.getElementById('st'),
+            lg = document.getElementById('lg');
+        const T = [0, 3, 6, 10, 14, 18, 22, 26, 31, 34, 37, 40];
+        const ic = {
+            web: '<polyline points="16,18 6,32 16,46"/><polyline points="48,18 58,32 48,46"/><line x1="38" y1="12" x2="26" y2="52"/>',
+            auto: '<circle cx="14" cy="32" r="7"/><circle cx="50" cy="16" r="7"/><circle cx="50" cy="48" r="7"/><path d="M21 30L43 18M21 34L43 46"/>',
+            ml: '<circle cx="12" cy="20" r="5"/><circle cx="12" cy="44" r="5"/><circle cx="32" cy="32" r="5"/><circle cx="52" cy="32" r="5"/><path d="M17 20L27 30M17 44L27 34M37 32H47"/>',
+            game: '<rect x="6" y="18" width="52" height="30" rx="14"/><path d="M20 26v14M13 33h14"/><circle cx="44" cy="30" r="2"/><circle cx="50" cy="37" r="2"/>',
+            mk: '<polyline points="6,50 22,34 34,42 58,14"/><polyline points="46,14 58,14 58,26"/>',
+            vid: '<rect x="6" y="14" width="52" height="36" rx="6"/><path d="M26 24l14 8-14 8z"/>'
+        };
+        const svg = k => `<svg width="150" height="150" viewBox="0 0 64 64" fill="none" stroke="#07c0cd" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg>`;
+        const dm = [
+            ['web', 'Web Development'],
+            ['auto', 'AI Automation'],
+            ['ml', 'AI/ML'],
+            ['game', 'Game Development'],
+            ['mk', 'Digital Marketing'],
+            ['vid', 'Video Editing']
+        ];
+        const code = ['function App() {', '  return (', '    <Card title="Septaneuron" />', '  );', '}'];
+        const logs = ['Hands-on live projects', 'Real-world tasks every week', 'Mentorship and feedback', 'Internship certificate', 'Portfolio and GitHub-ready work', 'Career guidance'];
+        const bgw = (n, t) => `<div class="bgw">${Array(n).fill(t).join('<br>')}</div>`;
+        const sc = [
+                ['cy', bgw(10, 'INTERNSHIPS') + `<div class="abs a" style="left:70px;top:640px;font-size:170px;line-height:.98;--d:.3s">Your Career<br>Starts Here.</div>`],
+                ['', `<div class="abs a" style="left:80px;right:80px;top:640px;font-size:96px;line-height:1.25;text-align:center">Why learn just one skill when you can explore <span class="six">6</span>?</div>`],
+                ['', dm.map((d, i) => `<div class="abs g a card" style="left:${70+(i%2)*470}px;top:${330+Math.floor(i/2)*420}px;width:430px;height:390px;--d:${i*.55}s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;text-align:center;font-size:44px;padding:0 20px;box-sizing:border-box;animation-delay:${i*.55}s">${svg(d[0])}<div>${d[1]}</div></div>`).join('')],
+                ['', `<div class="abs g a mono" style="left:90px;top:300px;width:900px;height:560px;--d:0s;overflow:hidden"><div class="dots" style="padding:26px 30px"><i></i><i></i><i></i></div><div style="padding:10px 40px;font-size:36px;line-height:1.7;font-weight:700">${code.map((l,i)=>`<div class="ty" style="--n:${l.length};--d:${.5+i*.45}s">${l.replace(/</g,'&lt;').replace(/(function|return)/g,'<span class="c">$1</span>')}</div>`).join('')}</div></div>
+<div class="abs g a" style="left:340px;top:900px;width:400px;height:560px;border-radius:60px;border-width:6px;--d:.4s;padding:40px 28px;box-sizing:border-box"><div class="a" style="height:60px;background:var(--c);border-radius:16px;--d:1.8s"></div>${[2.2,2.6,3].map(d=>`<div class="a g" style="height:110px;margin-top:26px;border-radius:20px;--d:${d}s"></div>`).join('')}<div class="a" style="height:70px;margin-top:34px;border-radius:35px;background:rgba(7,192,205,.35);--d:3.4s"></div></div>
+<div class="cap a" style="--d:1.2s;top:1560px">Write the code.<br><span class="c">Ship the product.</span></div>`],
+['',`<svg class="abs" style="left:60px;top:290px" width="960" height="400" viewBox="0 0 960 400">${[[20,150],[360,150],[700,150]].map((p,i)=>`<rect class="a" style="--d:${i*.4}s" x="${p[0]}" y="${p[1]}" width="240" height="120" rx="26" fill="rgba(7,192,205,.12)" stroke="#07c0cd" stroke-width="4"/><text x="${p[0]+120}" y="225" text-anchor="middle" fill="#f2f6f7" font-size="38" font-family="Archivo Black,Arial">${['Trigger','AI Agent','Deploy'][i]}</text>`).join('')}<path class="flow" d="M260 210H360M600 210H700" stroke="#07c0cd" stroke-width="6" fill="none"/></svg>
+<div class="abs g a" style="left:70px;top:720px;width:940px;height:420px;--d:1s"><svg width="940" height="420" viewBox="0 0 940 420"><g fill="#07c0cd" stroke="#07c0cd" stroke-opacity=".5">${[[120,100],[120,210],[120,320]].map(a=>[[370,140],[370,280]].map(b=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`).join('')).join('')}${[[370,140],[370,280]].map(a=>`<line x1="${a[0]}" y1="${a[1]}" x2="620" y2="210"/>`).join('')}${[[120,100],[120,210],[120,320],[370,140],[370,280],[620,210]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="20"/>`).join('')}</g><polyline class="dash" points="690,340 750,280 810,300 870,160" fill="none" stroke="#07c0cd" stroke-width="8"/></svg></div>
+<div class="abs a" style="left:130px;top:1190px;width:560px;padding:34px;border-radius:40px 40px 40px 8px;background:var(--c);color:var(--k);font-size:44px;--d:2s">Hi! How can I help?</div>
+<div class="cap a" style="--d:1.5s">Automate it. Train it.<br><span class="c">Deploy it.</span></div>`],
+['',`<div class="abs g a" style="left:70px;top:300px;width:940px;height:1060px;overflow:hidden"><div class="dots" style="padding:24px 30px;border-bottom:2px solid var(--bd)"><i></i><i></i><i></i></div><svg width="940" height="980" viewBox="0 0 940 980"><rect width="940" height="980" fill="#011834"/><polygon points="0,700 220,420 400,640 600,380 940,720 940,980 0,980" fill="#044462"/><polygon points="220,420 300,560 150,560" fill="#07c0cd" opacity=".5"/><polygon points="600,380 700,540 520,540" fill="#07c0cd" opacity=".5"/><g class="a" style="--d:.8s"><polygon points="440,640 500,560 560,640 530,760 470,760" fill="#07c0cd"/><polygon points="470,560 530,560 500,500" fill="#f2f6f7"/></g><text x="40" y="80" fill="#f2f6f7" font-size="44" font-family="JetBrains Mono,monospace">SCORE 2480</text><circle cx="150" cy="830" r="90" fill="rgba(255,255,255,.08)" stroke="#07c0cd" stroke-width="4"/><circle cx="150" cy="830" r="38" fill="#07c0cd"/><circle cx="790" cy="830" r="64" fill="rgba(7,192,205,.25)" stroke="#07c0cd" stroke-width="4"/></svg></div>
+<div class="cap a" style="--d:1s;top:1480px">Build worlds.<br><span class="c">Not just apps.</span></div>`],
+['',`<div class="abs g a" style="left:70px;top:290px;width:940px;height:560px"><svg width="940" height="560" viewBox="0 0 940 560"><polyline class="dash" points="60,480 240,380 380,420 600,220 860,90" fill="none" stroke="#07c0cd" stroke-width="12" stroke-linecap="round"/><text x="50" y="70" fill="#f2f6f7" font-size="40" font-family="Archivo Black,Arial">Reach +240%</text></svg></div>
+${[0,1,2].map(i=>`<div class="abs g a" style="left:${70+i*320}px;top:880px;width:300px;height:220px;--d:${.6+i*.3}s"><div style="margin:24px;height:90px;border-radius:16px;background:rgba(7,192,205,${.2+i*.15})"></div></div>`).join('')}
+<div class="abs g a" style="left:70px;top:1150px;width:940px;height:260px;overflow:hidden;--d:1.2s">${[[30,300],[350,200],[570,330]].map((c,i)=>`<div style="position:absolute;left:${c[0]}px;top:${50+(i%2)*70}px;width:${c[1]}px;height:70px;border-radius:12px;background:rgba(7,192,205,${.35+i*.2})"></div>`).join('')}<div class="ph" style="position:absolute;left:30px;top:20px;width:6px;height:220px;background:#f2f6f7"></div></div>
+<div class="cap a" style="--d:1.5s;top:1480px">Grow brands.<br><span class="c">Tell stories.</span></div>`],
+['',`<div class="abs g a mono" style="left:70px;top:300px;width:940px;height:1000px"><div class="dots" style="padding:26px 30px;border-bottom:2px solid var(--bd)"><i></i><i></i><i></i></div><div style="padding:30px 44px;font-size:36px;font-weight:700;color:#f2f6f7"><span class="c">$</span> git log --what-you-get${logs.map((l,i)=>`<div class="a" style="--d:${.5+i*.55}s;margin-top:46px;font-size:40px"><span class="c">●</span> <span style="opacity:.6">${(i*7+11).toString(16)}f${i}a</span><br><span style="padding-left:56px;display:block;margin-top:8px">${l}</span></div>`).join('')}</div></div><div class="stamp">MERGED</div>`],
+['',`<div class="abs g a" style="left:70px;top:340px;width:940px;height:1100px;padding:50px;box-sizing:border-box"><div style="font-size:60px;line-height:1.1;text-align:center">GET GUIDANCE FROM <span class="c">EXPERIENCED MENTORS</span></div><svg style="margin-top:44px;border-radius:28px" width="840" height="560" viewBox="0 0 840 560"><rect width="840" height="560" fill="#05080a"/><circle cx="260" cy="170" r="52" fill="#044462"/><path d="M180 330q0-110 80-110t80 110z" fill="#044462"/><circle cx="440" cy="190" r="42" fill="#033556"/><path d="M380 330q0-90 60-90t60 90z" fill="#033556"/><circle cx="600" cy="200" r="40" fill="#033556"/><path d="M545 330q0-85 55-85t55 85z" fill="#033556"/><rect x="170" y="340" width="500" height="26" rx="8" fill="#07c0cd" opacity=".7"/><rect x="230" y="366" width="380" height="12" fill="#044462"/><path d="M370 480l100-60v120z" fill="#f2f6f7" opacity=".6"/></svg><div style="display:flex;gap:24px;justify-content:center;margin-top:40px;font-size:34px">${['1-on-1 Guidance','Industry Experience'].map(b=>`<div style="border:3px solid var(--c);color:var(--c);padding:16px 26px;border-radius:50px">${b}</div>`).join('')}</div></div>`],
+['cy',bgw(10,'LEARN IT. BUILD IT. SHIP IT.')+['LEARN IT.','BUILD IT.','SHIP IT.'].map((w,i)=>`<div class="abs a" style="left:0;right:0;top:${560+i*260}px;text-align:center;font-size:190px;--d:${i*.7}s">${w}</div>`).join('')],
+['',`<div class="abs a" style="left:60px;right:60px;top:520px;text-align:center;font-size:92px;line-height:1.1">Your internship journey <span class="c">starts here.</span></div>
+<div class="abs" style="left:110px;top:900px;font-size:56px;line-height:1">${['Starts 14 December 2026','6 Domains to choose from','Online / Remote'].map((t,i)=>`<div class="a g" style="--d:${.6+i*.5}s;padding:26px 36px;margin-bottom:26px;border-radius:26px;display:flex;gap:26px;align-items:center;width:860px;box-sizing:border-box"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#07c0cd" stroke-width="3" stroke-linecap="round"><polyline points="4,12 10,18 20,6"/></svg>${t}</div>`).join('')}</div>
+<div class="abs a btn" style="left:250px;top:1420px;--d:1.4s">Apply Now</div><div class="cur"></div>
+<div class="abs a mono" style="left:60px;right:60px;top:1640px;text-align:center;font-size:36px;font-weight:700;opacity:.8;--d:2s">Check the description for details and registration<div class="arr c" style="font-size:70px">↓</div></div>`]
+];
+sc.forEach((s,i)=>{const d=document.createElement('div');d.className='sc '+s[0];d.style.setProperty('--dur',(T[i+1]-T[i])+'s');d.innerHTML='<div class="in">'+s[1]+'</div>';st.appendChild(d)});
+const els=[...st.querySelectorAll('.sc')];
+function fit(){document.getElementById('wrap').style.transform='';st.style.transform='scale('+Math.min(innerWidth/1080,(innerHeight-36)/1920)+')'}
+addEventListener('resize',fit);fit();
+let t0=performance.now(),cur=-1;
+addEventListener('keydown',e=>{if(e.key==='r'||e.key==='R'){t0=performance.now();cur=-1}});
+function tick(n){const t=((n-t0)/1000)%40;let i=T.findIndex((v,k)=>t>=v&&t<T[k+1]);
+if(i!==cur){cur=i;els.forEach((e,k)=>e.classList.toggle('on',k===i));
+lg.className=(i===0||i===9)?'pill':(i===10?'big':'')}
+requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+    </script>
+</body>
+
+</html>
